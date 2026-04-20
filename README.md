@@ -20,6 +20,40 @@
 
 ---
 
+## Test Cases
+
+| Test Suite | Test Case | Expected Result |
+|---|---|---|
+| **Posts** | GET /public/v2/posts should return 200 and a list of posts | 200 OK with array of posts |
+| | Each post should have required fields | All posts contain id, user_id, title, body |
+| | POST /public/v2/posts should create a post and return 201 | 201 Created with post data |
+| | Should return 401 without auth token | 401 Unauthorized |
+| | Should return 422 when post has no title | 422 Unprocessable Entity |
+| | Should return 422 when post has no body | 422 Unprocessable Entity |
+| | GET /public/v2/posts/:id should return post by valid ID | 200 OK with matching post data |
+| | Should return 404 for non-existent post ID | 404 Not Found |
+| | DELETE /public/v2/posts/:id should delete a post and return 204 | 204 No Content |
+| | Should return 404 when fetching deleted post | 404 Not Found |
+| | Should return 404 for non-existent post ID on delete | 404 Not Found |
+| **Users** | GET /public/v2/users should return 200 and a list of users | 200 OK with array of users |
+| | Each user should have required fields | All users contain id, name, email, status, gender |
+| | POST /public/v2/users should create a user and return 201 | 201 Created with user data |
+| | Should return 401 without auth token | 401 Unauthorized |
+| | Should return 422 when user has invalid email | 422 Unprocessable Entity |
+| | GET /public/v2/users/:id should return user by valid ID | 200 OK with matching user data |
+| | Should return 404 for non-existent user ID | 404 Not Found |
+| | PUT /public/v2/users/:id should update a user and return 200 | 200 OK with updated user data |
+| | DELETE /public/v2/users/:id should delete a user and return 204 | 204 No Content |
+| **Todos** | GET /public/v2/todos should return 200 and a list of todos | 200 OK with array of todos |
+| | Each todo should have required fields | All todos contain id, user_id, title, due_on, status |
+| | POST /public/v2/todos should create a todo and return 201 | 201 Created with todo data |
+| | Should return 422 when todo has invalid fields | 422 Unprocessable Entity |
+| | GET /public/v2/todos/:id should return todo by valid ID | 200 OK with matching todo data |
+| | PUT /public/v2/todos/:id should update a todo and return 200 | 200 OK with updated todo data |
+| | DELETE /public/v2/todos/:id should delete a todo and return 204 | 204 No Content |
+
+---
+
 ## Project Structure
 
 ```
