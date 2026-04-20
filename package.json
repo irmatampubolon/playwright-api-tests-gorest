@@ -1,0 +1,18 @@
+{
+  "name": "playwright-api-tests-gorest",
+  "version": "1.0.0",
+  "description": "REST API test automation for Gorest using Playwright and TypeScript",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:users": "npx playwright test tests/users",
+    "test:posts": "npx playwright test tests/posts",
+    "test:todos": "npx playwright test tests/todos",
+    "report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "dotenv": "^16.4.5"
+  }
+}
