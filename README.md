@@ -110,6 +110,38 @@ npx playwright test tests/posts
 npx playwright show-report
 ```
 
+### 4. View Test Reports
+
+#### Local Report
+After running tests locally, view the HTML report:
+
+```bash
+npx playwright show-report
+```
+
+The report opens in your default browser showing:
+- Test results (passed/failed)
+- Execution timeline
+- Error details and stack traces
+- Screenshots and videos (if configured)
+
+#### GitHub Pages Report (CI/CD)
+When tests run in GitHub Actions:
+
+1. Reports are automatically deployed to GitHub Pages
+2. Access reports at:
+   ```
+   https://[your-username].github.io/playwright-api-tests-gorest/reports/[run-number]/
+   ```
+
+3. Each test run gets its own numbered folder for easy comparison
+4. Reports are retained for 14 days as artifacts
+
+To enable GitHub Pages:
+- Go to **Settings** → **Pages**
+- Select **Deploy from a branch** → `gh-pages` branch
+- Reports will be publicly accessible after first test run
+
 ---
 
 ## Testing Approach

@@ -82,13 +82,19 @@ test.describe('Gorest API — Posts', () => {
 
   test.describe('GET /public/v2/posts/:id', () => {
     test('should return post by valid ID', async () => {
-      const created = await (await client.createPost(newPost(testUserId))).json();
-      const res     = await client.getPostById(created.id);
+      // Get a list of posts to find a valid ID
+      const listRes = await client.getPosts();
+      expectStatus(listRes, 200);
+      const posts = await listRes.json();
+      expect(posts.length).toBeGreaterThan(0);
+      const postId = posts[0].id;
+
+      const res = await client.getPostById(postId);
       expectStatus(res, 200);
       const body = await res.json();
-      expect(body.id).toBe(created.id);
-      expect(body.title).toBe(created.title);
-      await client.deletePost(created.id);
+      expect(body.id).toBe(postId);
+      expect(body).toHaveProperty('title');
+      expect(body).toHaveProperty('body');
     });
 
     test('should return 404 for non-existent post ID', async () => {

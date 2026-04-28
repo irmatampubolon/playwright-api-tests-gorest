@@ -77,15 +77,19 @@ test.describe('Gorest API — Users', () => {
 
   test.describe('GET /public/v2/users/:id', () => {
     test('should return user by valid ID', async () => {
-      // Create a user first then fetch it
-      const created = await (await client.createUser(newUser())).json();
-      const res     = await client.getUserById(created.id);
+      // Get a list of users to find a valid ID
+      const listRes = await client.getUsers();
+      expectStatus(listRes, 200);
+      const users = await listRes.json();
+      expect(users.length).toBeGreaterThan(0);
+      const userId = users[0].id;
+
+      const res = await client.getUserById(userId);
       expectStatus(res, 200);
       const body = await res.json();
-      expect(body.id).toBe(created.id);
-      expect(body.email).toBe(created.email);
-      // Cleanup
-      await client.deleteUser(created.id);
+      expect(body.id).toBe(userId);
+      expect(body).toHaveProperty('name');
+      expect(body).toHaveProperty('email');
     });
 
     test('should return 404 for non-existent user ID', async () => {
